@@ -10,4 +10,5 @@ internal static class ClientNames
     public const string LedgerClient = "ledger.svc";
     public const string IdentityWellKnownClient = "identity.wellknown.svc";
     public const string ChatServerClient = "chatserver.client.svc";
+    public const string AccountStoreClient = "accountstore.svc";
 }
