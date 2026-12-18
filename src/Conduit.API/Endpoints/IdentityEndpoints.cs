@@ -17,6 +17,7 @@ using Conduit.Application.Features.Authentication.Queries;
 using Conduit.Application.Features.Device.Commands.Delete;
 using Conduit.Application.Features.Device.Commands.Rename;
 using Conduit.Application.Features.Device.Queries.GetDeviceChain;
+using Conduit.Application.Features.Account.Queries.LookupUser;
 using Conduit.Application.Features.Device.Queries.GetDevices;
 using Mediator;
 using Microsoft.AspNetCore.Mvc;
@@ -257,6 +258,17 @@ internal sealed class IdentityEndpoints : IEndpoint
         })
         .RequireAuthorization()
         .Produces<DeviceChainDto>()
+        .ProducesProblem(StatusCodes.Status401Unauthorized)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        user.MapGet("lookup", async ([FromServices] ISender sender, [FromQuery] string tag, CancellationToken ct) =>
+        {
+            var result = await sender.Send(new LookupUserQuery { Tag = tag }, ct);
+            return result.Success ? Results.Ok(result.Value) : result.ToProblemDetails();
+        })
+        .RequireAuthorization()
+        .Produces<DeviceChainDto>()
+        .ProducesProblem(StatusCodes.Status400BadRequest)
         .ProducesProblem(StatusCodes.Status401Unauthorized)
         .ProducesProblem(StatusCodes.Status404NotFound);
 
