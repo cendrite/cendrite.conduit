@@ -54,4 +54,25 @@ internal sealed class AccountStoreProvider(
 
         return Result.Ok(dto);
     }
+
+    public async Task<Result> SaveProfileAsync(string version, byte[] ciphertext, byte[]? avatar, CancellationToken ct = default)
+    {
+        var response = await _client.PostAsJsonAsync(
+            "profile",
+            new
+            {
+                Version = version,
+                Ciphertext = ciphertext,
+                Avatar = avatar
+            },
+            ct);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            logger.LogError("AccountStoreClient failed with status code {ResponseStatusCode}", response.StatusCode);
+            return await response.ToFailureResultAsync(ct);
+        }
+
+        return Result.Ok();
+    }
 }
