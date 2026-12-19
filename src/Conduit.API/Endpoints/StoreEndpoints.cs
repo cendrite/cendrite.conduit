@@ -1,6 +1,7 @@
 using Conduit.API.Common;
 using Conduit.API.Requests;
 using Conduit.Application.Features.Store.Commands.Save;
+using Conduit.Application.Features.Store.Queries.Get;
 using Mediator;
 using Microsoft.AspNetCore.Mvc;
 
@@ -14,6 +15,14 @@ internal sealed class StoreEndpoints : IEndpoint
             .WithTags("store")
             .RequireAuthorization()
             .ProducesProblem(StatusCodes.Status401Unauthorized);
+
+        group.MapGet("/", async (ISender sender, CancellationToken ct) =>
+            {
+                var result = await sender.Send(new GetStoreQuery(), ct);
+                return result.Success ? Results.Ok(result.Value) : result.ToProblemDetails();
+            })
+            .Produces<GetStoreDto>()
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         group.MapPost("/", async (
                 [FromBody] SaveStoreRequest req,
