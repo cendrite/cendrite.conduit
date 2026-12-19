@@ -1,6 +1,5 @@
 using Conduit.API.Common;
 using Conduit.API.Requests;
-using Conduit.Application.Features.Profile.Commands.Save;
 using Conduit.Application.Features.Store.Commands.Save;
 using Conduit.Application.Features.Store.Queries.Get;
 using Mediator;
@@ -39,24 +38,6 @@ internal sealed class StoreEndpoints : IEndpoint
                 return result.Success ? Results.Ok(result.Value) : result.ToProblemDetails();
             })
             .Produces<SaveStoreDto>()
-            .ProducesProblem(StatusCodes.Status400BadRequest)
-            .ProducesProblem(StatusCodes.Status409Conflict);
-
-        group.MapPost("profile", async (
-                [FromBody] SaveProfileRequest req,
-                ISender sender,
-                CancellationToken ct) =>
-            {
-                var result = await sender.Send(new SaveProfileCommand
-                {
-                    Version = req.Version,
-                    Ciphertext = req.Ciphertext,
-                    Avatar = req.Avatar
-                }, ct);
-
-                return result.Success ? Results.Ok() : result.ToProblemDetails();
-            })
-            .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status409Conflict);
     }
