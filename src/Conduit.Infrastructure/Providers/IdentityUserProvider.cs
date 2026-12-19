@@ -101,6 +101,9 @@ internal sealed class IdentityUserProvider(
     public Task<Result<DeviceChainDto>> GetDeviceChainAsync(Guid connectionId, CancellationToken ct = default) =>
         Relay<DeviceChainDto>(() => _client.GetAsync($"device-chain?connectionId={connectionId}", ct), ct);
 
+    public Task<Result<DeviceChainDto>> LookupUserAsync(string tag, CancellationToken ct = default) =>
+        Relay<DeviceChainDto>(() => _client.GetAsync($"lookup?tag={Uri.EscapeDataString(tag)}", ct), ct);
+
     public Task<Result<CreateLinkCodeDto>> CreateLinkCodeAsync(CancellationToken ct = default) =>
         Relay<CreateLinkCodeDto>(() => _client.PostAsync("device/link/code", null, ct), ct);
 

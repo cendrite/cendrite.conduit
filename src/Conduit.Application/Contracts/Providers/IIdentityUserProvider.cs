@@ -22,6 +22,7 @@ public interface IIdentityUserProvider
     Task<Result> RotateAccountKeyAsync(RotateAccountKeyCommand command, CancellationToken ct = default);
     Task<Result<GetDevicesDto>> GetDevicesAsync(CancellationToken ct = default);
     Task<Result<DeviceChainDto>> GetDeviceChainAsync(Guid connectionId, CancellationToken ct = default);
+    Task<Result<DeviceChainDto>> LookupUserAsync(string tag, CancellationToken ct = default);
     Task<Result<CreateLinkCodeDto>> CreateLinkCodeAsync(CancellationToken ct = default);
     Task<Result<RedeemLinkCodeDto>> RedeemLinkCodeAsync(RedeemLinkCodeCommand command, CancellationToken ct = default);
     Task<Result<PendingLinkDto>> GetPendingLinkAsync(Guid pendingLinkId, CancellationToken ct = default);
