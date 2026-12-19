@@ -35,7 +35,7 @@ public static class ObservabilityExtensions
         {
             options.IncludeScopes = true;
             options.ParseStateValues = true;
-            options.AddOtlpExporter();
+            options.AddOtlpExporter(o => o.HttpClientFactory = () => new HttpClient());
         });
 
         builder.Logging.AddSimpleConsole(o =>
