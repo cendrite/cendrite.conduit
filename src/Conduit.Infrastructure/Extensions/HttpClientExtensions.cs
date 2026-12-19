@@ -40,6 +40,7 @@ internal static class HttpClientExtensions
         services.AddHttpClient(options, ClientNames.IdentityWellKnownClient);
         services.AddHttpClient(options, ClientNames.ChatServerClient);
         services.AddHttpClient(options, ClientNames.AccountStoreClient);
+        services.AddHttpClient(options, ClientNames.AccountStoreProfileClient);
     }
     
     private static void RegisterProviders(this IServiceCollection services)
