@@ -1,6 +1,7 @@
 using Conduit.API.Common;
 using Conduit.API.Requests;
 using Conduit.Application.Features.Profile.Commands.Save;
+using Conduit.Application.Features.Profile.Queries.Get;
 using Mediator;
 using Microsoft.AspNetCore.Mvc;
 
@@ -31,5 +32,13 @@ internal sealed class ProfileEndpoints : IEndpoint
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized);
+
+        group.MapGet("/{version}", async (string version, ISender sender, CancellationToken ct) =>
+            {
+                var result = await sender.Send(new GetProfileQuery(version), ct);
+                return result.Success ? Results.Ok(result.Value) : result.ToProblemDetails();
+            })
+            .Produces<GetProfileDto>()
+            .ProducesProblem(StatusCodes.Status404NotFound);
     }
 }
