@@ -8,4 +8,5 @@ public interface IAccountStoreProvider
 {
     Task<Result<GetStoreDto>> GetStoreAsync(CancellationToken ct = default);
     Task<Result<SaveStoreDto>> SaveStoreAsync(int expectedVersion, byte[] ciphertext, CancellationToken ct = default);
+    Task<Result> SaveProfileAsync(string version, byte[] ciphertext, byte[]? avatar, CancellationToken ct = default);
 }
