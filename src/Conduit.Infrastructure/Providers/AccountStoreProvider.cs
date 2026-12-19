@@ -1,0 +1,40 @@
+using System.Net.Http.Json;
+using Conduit.Application.Contracts.Providers;
+using Conduit.Application.Features.Store.Commands.Save;
+using Conduit.Domain.Common;
+using Conduit.Infrastructure.Constants;
+using Conduit.Infrastructure.Extensions;
+using Microsoft.Extensions.Logging;
+
+namespace Conduit.Infrastructure.Providers;
+
+internal sealed class AccountStoreProvider(
+    IHttpClientFactory clientFactory,
+    ILogger<AccountStoreProvider> logger)
+    : IAccountStoreProvider
+{
+    private readonly HttpClient _client = clientFactory.CreateClient(ClientNames.AccountStoreClient);
+
+    public async Task<Result<SaveStoreDto>> SaveStoreAsync(int expectedVersion, byte[] ciphertext, CancellationToken ct = default)
+    {
+        var response = await _client.PostAsJsonAsync(
+            "store",
+            new
+            {
+                ExpectedVersion = expectedVersion,
+                Ciphertext = ciphertext
+            },
+            ct);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            logger.LogError("AccountStoreClient failed with status code {ResponseStatusCode}", response.StatusCode);
+            return await response.ToFailureResultAsync<SaveStoreDto>(ct);
+        }
+
+        var dto = await response.Content.ReadFromJsonAsync<SaveStoreDto>(cancellationToken: ct)
+            ?? throw new InvalidOperationException("Response content is null");
+
+        return Result.Ok(dto);
+    }
+}

@@ -39,6 +39,7 @@ internal static class HttpClientExtensions
         services.AddHttpClient(options, ClientNames.LedgerClient);
         services.AddHttpClient(options, ClientNames.IdentityWellKnownClient);
         services.AddHttpClient(options, ClientNames.ChatServerClient);
+        services.AddHttpClient(options, ClientNames.AccountStoreClient);
     }
     
     private static void RegisterProviders(this IServiceCollection services)
@@ -53,6 +54,7 @@ internal static class HttpClientExtensions
         services.AddScoped<ILedgerProvider, LedgerProvider>();
         services.AddScoped<IWellKnownProvider, WellKnownProvider>();
         services.AddScoped<IChatServerProvider, ChatServerProvider>();
+        services.AddScoped<IAccountStoreProvider, AccountStoreProvider>();
     }
 
     private static void AddHttpClient(this IServiceCollection services, DownstreamOptions options, string clientName)
