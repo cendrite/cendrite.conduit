@@ -30,7 +30,6 @@ internal sealed class ProfileEndpoints : IEndpoint
             .RequireAuthorization()
             .Produces(StatusCodes.Status200OK)
             .ProducesProblem(StatusCodes.Status400BadRequest)
-            .ProducesProblem(StatusCodes.Status401Unauthorized)
-            .ProducesProblem(StatusCodes.Status409Conflict);
+            .ProducesProblem(StatusCodes.Status401Unauthorized);
     }
 }
