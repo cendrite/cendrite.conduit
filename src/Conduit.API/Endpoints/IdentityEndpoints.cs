@@ -1,5 +1,6 @@
 using Conduit.API.Common;
 using Conduit.API.Requests;
+using Conduit.Application.Features.Account.Commands.Delete;
 using Conduit.Application.Features.Account.Commands.Recover;
 using Conduit.Application.Features.Account.Commands.RotateAccountKey;
 using Conduit.Application.Features.Account.Commands.Signup;
@@ -281,6 +282,18 @@ internal sealed class IdentityEndpoints : IEndpoint
         })
         .RequireAuthorization()
         .Produces<GetDevicesDto>()
+        .ProducesProblem(StatusCodes.Status401Unauthorized)
+        .ProducesProblem(StatusCodes.Status404NotFound);
+
+        user.MapDelete("", async (
+                [FromServices] ISender sender,
+                CancellationToken ct) =>
+        {
+            var result = await sender.Send(new DeleteAccountCommand(), ct);
+            return result.Success ? Results.Ok() : result.ToProblemDetails();
+        })
+        .RequireAuthorization()
+        .Produces(StatusCodes.Status200OK)
         .ProducesProblem(StatusCodes.Status401Unauthorized)
         .ProducesProblem(StatusCodes.Status404NotFound);
 

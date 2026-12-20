@@ -92,6 +92,9 @@ internal sealed class IdentityUserProvider(
         return Result.Ok();
     }
 
+    public Task<Result> DeleteAccountAsync(CancellationToken ct = default) =>
+        Relay(() => _client.DeleteAsync("", ct), ct);
+
     public Task<Result<GetAccountKeyDto>> GetAccountKeyAsync(CancellationToken ct = default) =>
         Relay<GetAccountKeyDto>(() => _client.GetAsync("account-key", ct), ct);
 
