@@ -32,7 +32,8 @@ internal sealed class StoreEndpoints : IEndpoint
                 var result = await sender.Send(new SaveStoreCommand
                 {
                     ExpectedVersion = req.ExpectedVersion,
-                    Ciphertext = req.Ciphertext
+                    Ciphertext = req.Ciphertext,
+                    RecoveryBox = req.RecoveryBox
                 }, ct);
 
                 return result.Success ? Results.Ok(result.Value) : result.ToProblemDetails();
