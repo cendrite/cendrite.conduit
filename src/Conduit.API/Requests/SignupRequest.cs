@@ -2,6 +2,7 @@ namespace Conduit.API.Requests;
 
 public sealed record SignupRequest
 {
+    public required Guid UserId { get; init; }
     public required string Username { get; init; }
     public required string AccountPublicKey { get; init; }
     public required Guid ChallengeId { get; init; }
@@ -13,4 +14,6 @@ public sealed record SignupRequest
     public required string DeviceAppVersion { get; init; }
     public required int DeviceType { get; init; }
     public required int DevicePlatform { get; init; }
+    public required byte[] StoreCiphertext { get; init; }
+    public required byte[] StoreRecoveryBox { get; init; }
 }
