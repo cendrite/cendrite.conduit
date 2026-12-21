@@ -34,14 +34,15 @@ internal sealed class AccountStoreProvider(
         return Result.Ok(dto);
     }
 
-    public async Task<Result<SaveStoreDto>> SaveStoreAsync(int expectedVersion, byte[] ciphertext, CancellationToken ct = default)
+    public async Task<Result<SaveStoreDto>> SaveStoreAsync(int expectedVersion, byte[] ciphertext, byte[] recoveryBox, CancellationToken ct = default)
     {
         var response = await _client.PostAsJsonAsync(
             "store",
             new
             {
                 ExpectedVersion = expectedVersion,
-                Ciphertext = ciphertext
+                Ciphertext = ciphertext,
+                RecoveryBox = recoveryBox
             },
             ct);
 
