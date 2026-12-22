@@ -28,11 +28,6 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
-      - name: NuGet token
-        env:
-          NUGET_TOKEN: ${{ secrets.NUGET_TOKEN }}
-        run: sed -i "s|%NUGET_TOKEN%|$NUGET_TOKEN|g" nuget.config
-
       - run: dotnet restore
       - run: dotnet build --no-restore
       - run: dotnet test --no-build
@@ -72,7 +67,6 @@ jobs:
           push: true
           tags: ${{ env.IMAGE }}:${{ steps.tag.outputs.tag }}
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
-          secrets: nuget_token=${{ secrets.NUGET_TOKEN }}
 
   deploy:
     name: Deploy to c1
