@@ -29,6 +29,7 @@ builder.Services.AddInfrastructure(configuration);
 builder.Services.AddAuthentication(configuration);
 builder.Services.AddRateLimiting();
 builder.Services.AddEndpoints();
+builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi();
 
 builder.Services.AddCors(options =>
@@ -55,8 +56,6 @@ app.MapScalarApiReference(options =>
 });
 
 
-app.UseHttpsRedirection();
-
 app.UseAuthentication();
 
 app.UseCors("AllowElectron");
@@ -68,6 +67,9 @@ app.UseRateLimiter();
 app.UseHeaderPropagation();
 
 app.RegisterMinimalEndpoints();
+
+app.MapHealthChecks("/health/live").AllowAnonymous();
+app.MapHealthChecks("/health/ready").AllowAnonymous();
 
 
 var logger = app.Services.GetRequiredService<ILogger<Program>>();
