@@ -14,6 +14,7 @@ internal static class OptionsExtensions
 
         services.AddOptions<ValkeySettings>()
             .Bind(configuration.GetSection("Valkey"))
-            .ValidateDataAnnotations();
+            .ValidateDataAnnotations()
+            .ValidateOnStart();
     }
 }
