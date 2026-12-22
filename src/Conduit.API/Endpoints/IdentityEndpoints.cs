@@ -106,6 +106,7 @@ internal sealed class IdentityEndpoints : IEndpoint
         {
             var result = await sender.Send(new SignupCommand
             {
+                UserId = req.UserId,
                 Username = req.Username,
                 AccountPublicKey = req.AccountPublicKey,
                 ChallengeId = req.ChallengeId,
@@ -116,7 +117,9 @@ internal sealed class IdentityEndpoints : IEndpoint
                 DeviceApproval = req.DeviceApproval,
                 DeviceAppVersion = req.DeviceAppVersion,
                 DeviceType = req.DeviceType,
-                DevicePlatform = req.DevicePlatform
+                DevicePlatform = req.DevicePlatform,
+                StoreCiphertext = req.StoreCiphertext,
+                StoreRecoveryBox = req.StoreRecoveryBox
             }, ct);
             return result.Success ? Results.Ok(result.Value) : result.ToProblemDetails();
         })
