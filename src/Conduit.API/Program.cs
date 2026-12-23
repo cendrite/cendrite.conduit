@@ -46,14 +46,17 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-app.MapOpenApi();
-app.MapScalarApiReference(options =>
+if (app.Environment.IsDevelopment())
 {
-    options.WithTitle("Conduit.API")
-        .WithTheme(ScalarTheme.Purple)
-        .HideDarkModeToggle()
-        .WithDefaultHttpClient(ScalarTarget.JavaScript, ScalarClient.Axios);
-});
+    app.MapOpenApi();
+    app.MapScalarApiReference(options =>
+    {
+        options.WithTitle("Conduit.API")
+            .WithTheme(ScalarTheme.Purple)
+            .HideDarkModeToggle()
+            .WithDefaultHttpClient(ScalarTarget.JavaScript, ScalarClient.Axios);
+    });
+}
 
 
 app.UseAuthentication();
