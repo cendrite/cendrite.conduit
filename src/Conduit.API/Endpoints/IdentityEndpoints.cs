@@ -201,7 +201,9 @@ internal sealed class IdentityEndpoints : IEndpoint
                 SignalIdentityKey = req.SignalIdentityKey,
                 DeviceAppVersion = req.DeviceAppVersion,
                 DeviceType = req.DeviceType,
-                DevicePlatform = req.DevicePlatform
+                DevicePlatform = req.DevicePlatform,
+                LinkPublicKey = req.LinkPublicKey,
+                LinkPublicKeySignature = req.LinkPublicKeySignature
             }, ct);
             return result.Success ? Results.Ok(result.Value) : result.ToProblemDetails();
         })
@@ -236,7 +238,7 @@ internal sealed class IdentityEndpoints : IEndpoint
                 [FromBody] ApproveLinkRequest req,
                 CancellationToken ct) =>
         {
-            var result = await sender.Send(new ApproveLinkCommand { PendingLinkId = pendingLinkId, Approval = req.Approval }, ct);
+            var result = await sender.Send(new ApproveLinkCommand { PendingLinkId = pendingLinkId, Approval = req.Approval, SealedAccountStoreKey = req.SealedAccountStoreKey }, ct);
             return result.Success ? Results.Ok() : result.ToProblemDetails();
         })
         .RequireAuthorization()

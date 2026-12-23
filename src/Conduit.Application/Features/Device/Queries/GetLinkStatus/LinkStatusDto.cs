@@ -6,4 +6,5 @@ public sealed record LinkStatusDto
     public Guid? UserId { get; init; }
     public Guid? DeviceId { get; init; }
     public Guid? DeviceConnectionId { get; init; }
+    public string? SealedAccountStoreKey { get; init; }
 }
