@@ -119,7 +119,9 @@ internal sealed class IdentityEndpoints : IEndpoint
                 DeviceType = req.DeviceType,
                 DevicePlatform = req.DevicePlatform,
                 StoreCiphertext = req.StoreCiphertext,
-                StoreRecoveryBox = req.StoreRecoveryBox
+                StoreRecoveryBox = req.StoreRecoveryBox,
+                ProfileVersion = req.ProfileVersion,
+                ProfileCiphertext = req.ProfileCiphertext
             }, ct);
             return result.Success ? Results.Ok(result.Value) : result.ToProblemDetails();
         })
