@@ -7,5 +7,7 @@ public sealed record PendingLinkDto
     public required string SignalIdentityKey { get; init; }
     public required string DevicePlatform { get; init; }
     public required string AccountPublicKey { get; init; }
+    public required string LinkPublicKey { get; init; }
+    public required string LinkPublicKeySignature { get; init; }
     public required DateTime ExpiresAt { get; init; }
 }

@@ -124,8 +124,8 @@ internal sealed class IdentityUserProvider(
             return _client.SendAsync(request, ct);
         }, ct);
 
-    public Task<Result> ApproveLinkAsync(Guid pendingLinkId, string approval, CancellationToken ct = default) =>
-        Relay(() => _client.PostAsJsonAsync($"device/link/{pendingLinkId}/approve", new { Approval = approval }, ct), ct);
+    public Task<Result> ApproveLinkAsync(Guid pendingLinkId, string approval, string sealedAccountStoreKey, CancellationToken ct = default) =>
+        Relay(() => _client.PostAsJsonAsync($"device/link/{pendingLinkId}/approve", new { Approval = approval, SealedAccountStoreKey = sealedAccountStoreKey }, ct), ct);
 
     public Task<Result> RejectLinkAsync(Guid pendingLinkId, CancellationToken ct = default) =>
         Relay(() => _client.PostAsync($"device/link/{pendingLinkId}/reject", null, ct), ct);

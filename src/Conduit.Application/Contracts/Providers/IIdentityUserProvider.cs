@@ -27,7 +27,7 @@ public interface IIdentityUserProvider
     Task<Result<RedeemLinkCodeDto>> RedeemLinkCodeAsync(RedeemLinkCodeCommand command, CancellationToken ct = default);
     Task<Result<PendingLinkDto>> GetPendingLinkAsync(Guid pendingLinkId, CancellationToken ct = default);
     Task<Result<LinkStatusDto>> GetLinkStatusAsync(Guid pendingLinkId, string pollSecret, CancellationToken ct = default);
-    Task<Result> ApproveLinkAsync(Guid pendingLinkId, string approval, CancellationToken ct = default);
+    Task<Result> ApproveLinkAsync(Guid pendingLinkId, string approval, string sealedAccountStoreKey, CancellationToken ct = default);
     Task<Result> RejectLinkAsync(Guid pendingLinkId, CancellationToken ct = default);
 
     Task<Result> DeleteDeviceAsync(Guid targetDeviceId, CancellationToken ct = default);
