@@ -4,8 +4,6 @@ using Conduit.Application.Extensions;
 using Conduit.Infrastructure.Extensions;
 using Scalar.AspNetCore;
 
-AppContext.SetSwitch("Switch.Microsoft.IdentityModel.UpdateConfigAsBlocking", true);
-
 var builder = WebApplication.CreateBuilder(args);
 
 var env = builder.Environment;
