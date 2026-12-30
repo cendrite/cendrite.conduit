@@ -32,18 +32,6 @@ builder.Services.AddEndpoints();
 builder.Services.AddHealthChecks();
 builder.Services.AddOpenApi();
 
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowElectron", policy =>
-    {
-        var allowedOrigins = configuration.GetSection("AllowedOrigins").Get<string[]>();
-        policy.WithOrigins(allowedOrigins!)
-            .AllowAnyMethod()
-            .AllowCredentials()
-            .AllowAnyHeader();
-    });
-});
-
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -60,8 +48,6 @@ if (app.Environment.IsDevelopment())
 
 
 app.UseAuthentication();
-
-app.UseCors("AllowElectron");
 
 app.UseAuthorization();
 
